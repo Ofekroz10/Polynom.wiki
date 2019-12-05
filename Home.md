@@ -37,30 +37,42 @@ Polynom class implements by linkedList of monom type. There is a string construc
 **To init polynom from string, enter legal monoms, with "+" or "-" between each monom **
 polynom implements polynom_able, which means that you can use add, mult, sub,derivative... you can see java doc html to read more about this functions.
 an example to use this functions:
-``Polynom p1 = new Polynom("3x^7+25x^2-22");
-		Polynom p2 = new Polynom("-10x^7+25x^3+10");
-		System.out.println("p1= "+p1.toString());
-		System.out.println("p2= "+p2.toString());
-		Polynom_able p3 = p1.copy();
-		p1.substract(p2);
-		System.out.println("("+p3.toString()+") - ("+p2.toString() +") = " +p1.toString());
-		System.out.println("Before mult: "+p1);
-		Polynom_able mult = p1.copy();
-		p1.multiply(new Monom("3x^2"));
-		System.out.println("After mult: "+p1.toString());
-		p1 = new Polynom("2x^5-3x");
-		System.out.println("Before mult: "+p1);
-		p1.multiply(new Polynom("-8x^4+2"));
-		System.out.println("After mult "+p1.toString());``
+```java
+Polynom p1 = new Polynom("3x^7+25x^2-22");
+Polynom p2 = new Polynom("-10x^7+25x^3+10");
+System.out.println("p1= "+p1.toString());
+System.out.println("p2= "+p2.toString());
+Polynom_able p3 = p1.copy();
+p1.substract(p2);
+System.out.println("("+p3.toString()+") - ("+p2.toString() +") = " +p1.toString());
+System.out.println("Before mult: "+p1);
+Polynom_able mult = p1.copy();
+p1.multiply(new Monom("3x^2"));
+System.out.println("After mult: "+p1.toString());
+p1 = new Polynom("2x^5-3x");
+System.out.println("Before mult: "+p1);
+p1.multiply(new Polynom("-8x^4+2"));
+System.out.println("After mult "+p1.toString());
+```
 you will get this output:
-`p1= 3.0x^7+25.0x^2-22.0x^0
+```java
+p1= 3.0x^7+25.0x^2-22.0x^0
 p2= -10.0x^7+25.0x^3+10.0x^0
 (3.0x^7+25.0x^2-22.0x^0) - (-10.0x^7+25.0x^3+10.0x^0) = 13.0x^7-25.0x^3+25.0x^2-32.0x^0
 Before mult: 13.0x^7-25.0x^3+25.0x^2-32.0x^0
 After mult: 39.0x^9-75.0x^5+75.0x^4-96.0x^2
 Before mult: 2.0x^5-3.0x^1
 After mult -16.0x^9+28.0x^5-6.0x^1
-`
+```
+The equals function return true if this polynom subtract other polynom less then Monon.EPSILON. Equals can compare polynom with monom, by this way: 1. create new polynom from the monom, then return equals of the polynoms.
+Polynom class also implement count_function interface. this interface contains two functions: area and root.
+Both of them get range(x0,x1), and area return the positive area, by using Riman's sum. for example, for this code:
+```java
+p4 = new Polynom(new String("3x^2+4-2x^3"));
+System.out.println("The area between [-10,7] is: "+p4.area(-2,5.4,0.001));
+``` that represent this area
+<a href="https://ibb.co/XtYk0cf"><img src="https://i.ibb.co/2dZYVG0/Untitled.png" alt="Untitled" border="0"></a>
+and the sum is 32
 
 
 
