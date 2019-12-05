@@ -12,6 +12,14 @@ Monom class implements the interface "function" , so you can use the functions: 
 initFromString that return monom from string, clone() is deep copy of the monom, and equals. equals function return true if
 the subtraction of two monoms less then EPSILON. for example
 `Monom firstMonom = new Monom("2x^2");
-Monom secondMonom = new Monom("1.999999999999x^2");
+Monom secondMonom = new Monom("1.999999999999x^2");`
+Equals function able to compare monom and polynom, by using polynom's equals function. (Its allow because a.equals(b) = b.equals(a)). Monom class also contains the add and multiply function. for example
+`Monom firstMonom = new Monom("-2x");
+Monom secondMonom = new Monom("-2x");
+firstMonom.mult(secondMonom);` -> firstMonom = 4x^2
+
+
+
+
 boolean eq = firstMonom.equals(secondMonom);` -> eq = ture.
 Equals function can compare monom and polynom, 
