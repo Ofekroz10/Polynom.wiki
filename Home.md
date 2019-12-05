@@ -81,5 +81,56 @@ System.out.println("The root between [-90,-20] is: " +p4.root(-90,-20,Monom.EPSI
 ```
 The result is -73.32424129723222
 
-
+ComplexFunction
+***
+The lest type of function(this class also implements function interface). Complex function represent 2 functions(monom,polynom or complex funcftion) with operation. The operations are: plus, mult, div, comp,none,min,max.
+Operation enum contains this values. 
+**Operation**
+Plus: plus(f1,f2) = f1+f2
+Times: mult(f1,f2) = f1*f2
+Divide: div(f1,f2) = f1/f2
+Comp: f1(f2)
+Min: Min(f1,f2)
+Max: Max(f1,f2)
+None: f1
+Eror: illegal parameters from constructor.
+The implementation of this class is recursive method. First create complex function object, you can use 2 constructors:
+```java
+ComplexFunction d1 = new ComplexFunction("plus",new Monom("2x"),new Monom("4x")); //plus(2x,4x)
+``` 
+```java
+ComplexFunction d1 = new ComplexFunction(Operation.Plus,new Monom("2x"),new Monom("4x")); //plus(2x,4x)
+``` 
+```java
+ComplexFunction d1 = new ComplexFunction(new Monom("2x")); //none(2x)
+``` 
+Complex function can be more complex, like in this example: 
+```java
+plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0)
+plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)
+div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)
+-1.0x^4+2.4x^2+3.1x^0
+max(max(max(max(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)),div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)),-1.0x^4+2.4x^2+3.1x^0),0.1x^5-1.2999999999999998x^1+5.0x^0)
+min(min(min(min(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)),div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)),-1.0x^4+2.4x^2+3.1x^0),0.1x^5-1.2999999999999998x^1+5.0x^0)
+```
+The class complex function contains the methods: plus,mult,div... the algorithm is recursive:
+if f2 is null, make f2 to be the parameter of the function.
+else make f1 to be the clone of this complex function, and f2 to the parameter. 
+Both of cases, the operation changed to the value of the function.
+The function left() and right() return the left and the right function of the complex function.
+f(X)- return the value of the complex function while x is the parameter of the function f. To do this, I calculate the left side in the right side recursively by calling f(left).f(x) and f(right).f(x), and then apply the operation between two numbers. The function comp is unusual , first I calculate the right side in x, and then calculate the left side by using f(rightSideSum).
+For example this code create:
+```java
+ComplexFunction c1 = new ComplexFunction("plus",new Monom("2x"),new Monom("4x")); // plus(2x,4x)
+c1.plus(new ComplexFunction("mult",new Polynom("x"),new Monom("x"))); //plus(plus(2x,4x),mult(x,x))
+c1.plus(new Monom("4x")); //plus(plus(plus(2x,4x),mult(x,x)),4x)
+c1.mul(new Monom("2"));//mult(plus(plus(plus(2x,4x),mult(x,x)),4x),2)
+ComplexFunction d1 = new ComplexFunction("plus",new Monom("2x"),new Monom("4x")); //plus(2x,4x)
+d1.plus(new Monom("2x")); //plus(plus(2x,4x),2x)
+c1.mul(d1);//mult(mult(plus(plus(plus(2x,4x),mult(x,x)),4x),2),plus(plus(2x,4x),2x))
+c1.div(new Monom("2x")); //div(mult(mult(plus(plus(plus(2x,4x),mult(x,x)),4x),2),plus(plus(2x,4x),2x)),2x)
+double x1 =c1.f(2);
+System.out.println(x1);
+```
+The result is 192
 
