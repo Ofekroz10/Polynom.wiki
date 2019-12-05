@@ -74,6 +74,12 @@ System.out.println("The area between [-10,7] is: "+p4.area(-2,5.4,0.001));
 that represent this area
 <a href="https://ibb.co/XtYk0cf"><img src="https://i.ibb.co/2dZYVG0/Untitled.png" alt="Untitled" border="0"></a>
 and the sum is 32
+The second function is root, return the root (f(x) =0) between the Xrange. The algorithm is Intermediate value theorem.The func throw ArithmeticException if there is no root in this range.
+```java
+Polynom p4 = new Polynom("3x^2+220x+2");
+System.out.println("The root between [-90,-20] is: " +p4.root(-90,-20,Monom.EPSILON));
+```
+The result is -73.32424129723222
 
 
 
