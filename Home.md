@@ -135,4 +135,28 @@ System.out.println(x1);
 The result is 192
 Equals function: the complex function's equals is return true if for all x, |c1.f(x) - c2.f(x)|<=EPSILON. This is not solvable problem, because if i need to compare polynom and complex function, there is no solution to check for all x, so my solution is partial solution, i use for loop in the interval [-10000,10000], i+=0.30 and check if|c1.f(x) - c2.f(x)|<=EPSILON.
 
+Function GUI
+***
+Implements from collection, contains a collection of linkedList<function>, this class capable to draw functions, save the collection to txt file, read functions from txt file, read Gui parameters from JSON file and write to JSON file.
+For drawing this class use XChart lib, you can read about this liberty here: https://knowm.org/open-source/xchart/
+The class contains two constructors:
 
+```java
+public Functions_GUI(int width,int hight,int resolution,Range x,Range y)
+```
+width is the width of the window, hight is the height of the window, resolution of the functions, [x0,x1] , [y0,y1]
+Or you can use default constructor:
+```java
+public Functions_GUI() 
+```
+ Defined: width = 1000, height = 600, resolution = 400, [-10,10],[-15,15]
+The function initFromFile- read from text file (the path is a parameter) the functions, add to the collection by using function.initFromString().
+The function saveToFile- create text file (the path is a parameter), and store the functions. 
+The function drawFunctions(gui params...), actually drawing the function by using XChart. first of all create an array that contains the x values in the range [x0,x1] (the jump between Xi to Xi+1 dependence on the resolution), then for each function I created an array that store the y value (f(x)) , and then i added these arrays to XYChart, and displayed to the screen the function. For example this functions in the range [-5,15],[15,15] 
+```java
+plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0)
+plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)
+div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)
+-1.0x^4+2.4x^2+3.1x^0
+```
+<a href="https://ibb.co/kK6wNDt"><img src="https://i.ibb.co/7vNZspq/Untitled.png" alt="Untitled" border="0"></a> 
