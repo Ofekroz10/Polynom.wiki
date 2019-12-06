@@ -133,4 +133,6 @@ double x1 =c1.f(2);
 System.out.println(x1);
 ```
 The result is 192
+Equals function: the complex function's equals is return true if for all x, |c1.f(x) - c2.f(x)|<=EPSILON. This is not solvable problem, because if i need to compare polynom and complex function, there is no solution to check for all x, so my solution is partial solution, i use for loop in the interval [-10000,10000], i+=0.30 and check if|c1.f(x) - c2.f(x)|<=EPSILON.
+
 
