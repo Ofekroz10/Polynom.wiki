@@ -160,3 +160,15 @@ div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x
 -1.0x^4+2.4x^2+3.1x^0
 ```
 <a href="https://ibb.co/kK6wNDt"><img src="https://i.ibb.co/7vNZspq/Untitled.png" alt="Untitled" border="0"></a> 
+
+The function drawFunctions(String path) draw the collection by the the JSON file, the form of the JSON is:
+```json
+{
+	"Width":1000,
+	"Height":600,
+	"Resolution":400,
+	"Range_X":[-15,15],
+	"Range_Y":[-5,15]
+}
+```
+To read from json and writing a json file, i use gson of google.
