@@ -1,175 +1,109 @@
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/0FtmpKk/Untitled.png" alt="Untitled" border="0"></a>
 
+**Ex1** is made out of 6 classes: Monom , Polynom, ComplexFunction ,Functions_GUI,GuiParams,GuiParamsArray.
 
+**Ex1Test** is made out of 4 classes: ComplexFunctionTest, FunctionGuiTest,MonomTest,PolynomTest.
 
-**Monom**
+Monom
 ***
-
-
-Welcome to Polynom's wiki. This project help you to learn about polynom. You can create function: polynom, monom, and complex function. First, i will explain about monom calss. monoms are the base of polynoms, monom defined in this form:
-ax^b , a is real number and b is natural number. You can init monom object by using this constructor: 
-`Monom firstMonom = new Monom(3,4);` -> create 3x^4. 
-You can also create by string `Monom firstMonom = new Monom("3x")` equals to `Monom firstMonom = new Monom("3x^1");`.
-More examples:
-`Monom firstMonom = new Monom("-2");` equals to `Monom firstMonom = new Monom("-2x^0");`
-equals to `Monom firstMonom = new Monom(2,0);`. **to init a monom using the string constructor, dont use spaces**.
-
-Monom class implements the interface "function" , so you can use the functions: f(x) - return the value of f(x),
-initFromString that return monom from string, clone() is deep copy of the monom, and equals. equals function return true if
-the subtraction of two monoms less then EPSILON. for example
-`Monom firstMonom = new Monom("2x^2");
-Monom secondMonom = new Monom("1.999999999999x^2");
-boolean eq = firstMonom.equals(secondMonom);` -> eq = ture.
-Equals function can compare monom and polynom, 
-Equals function able to compare monom and polynom, by using polynom's equals function. (Its allow because a.equals(b) = b.equals(a)). Monom class also contains the add and multiply function. for example
-`Monom firstMonom = new Monom("-2x");
-Monom secondMonom = new Monom("-2x");
-firstMonom.mult(secondMonom);` -> firstMonom = 4x^2
-
-
-
-
+Monom class implements function interface.
+Object variables:   
+**double _coefficient** which represents the coefficient of the Monom.    
+**int _power** which represents the power of the Monom.  
+**int indexNext** which represents the current index of the string got from the constructor.    
+Constructors and methods implemented:  
+**public Monom(double a, int b)**: Constructor that initialize a as the coefficient and b as the power of the Monom.  
+**public Monom(Monom ot):** Copy constructor.  
+**public Monom(String s)**: Initialize Monom from a given string.  
+**public Monom derivative()**: Returns Monom which represents this Monom's derivative.  
+**public double f(double x)**: Computes the y value in x given.  
+**public boolean isZero()**: Returns true if and only if the Monom is logically equals to 0.  
+**public void add(Monom m)**: Add m to this Monom, only if its power is equal to this Monom's power, the result saved on this Monom.  
+**public void subtract(Monom m)**: Subtract m from this Monom, the result saved on this Monom.  
+**public void multiply(Monom d)**: Multiply d with this Monom, the result saved on this Monom.  
+**public boolean equals(Object obj)**: return true if and only if obj is logically equals to this Monom.  
+**public String toString()**: Print the Monom as "ax^b". If the power is 1 it returns "ax". If the power is 0 it returns "a". And if the coefficient is zero it returns "0".  
+**public function initFromString(String s)**: Returns function type object from a given string.  
+**public function copy()**: Returns a function with a deep copy of this Monom.   
+Static functions, Getters and Setters:  
+**public static Comparator<Monom> getComp()**: Returns the comparator between Monom's.  
+public double get_coefficient().  
+**private void set_coefficient(double a)**.  
+**private void set_power(int p)**.  
+**private static Monom getNewZeroMonom()**: Returns a zero Monom.  
+**public double get_power()**.  
 
 Polynom
 ***
-Polynom class implements by linkedList of monom type. There is a string constructor `Polynom p = new Polynom("2x+3-4x^2+66x-99+10x-45");` -> create the polynom -4.0x^2+78.0x^1-141.0x^0
-
-**To init polynom from string, enter legal monoms, with "+" or "-" between each monom **
-polynom implements polynom_able, which means that you can use add, mult, sub,derivative... you can see java doc html to read more about this functions.
-an example to use this functions:
-```java
-Polynom p1 = new Polynom("3x^7+25x^2-22");
-Polynom p2 = new Polynom("-10x^7+25x^3+10");
-System.out.println("p1= "+p1.toString());
-System.out.println("p2= "+p2.toString());
-Polynom_able p3 = p1.copy();
-p1.substract(p2);
-System.out.println("("+p3.toString()+") - ("+p2.toString() +") = " +p1.toString());
-System.out.println("Before mult: "+p1);
-Polynom_able mult = p1.copy();
-p1.multiply(new Monom("3x^2"));
-System.out.println("After mult: "+p1.toString());
-p1 = new Polynom("2x^5-3x");
-System.out.println("Before mult: "+p1);
-p1.multiply(new Polynom("-8x^4+2"));
-System.out.println("After mult "+p1.toString());
-```
-you will get this output:
-```java
-p1= 3.0x^7+25.0x^2-22.0x^0
-p2= -10.0x^7+25.0x^3+10.0x^0
-(3.0x^7+25.0x^2-22.0x^0) - (-10.0x^7+25.0x^3+10.0x^0) = 13.0x^7-25.0x^3+25.0x^2-32.0x^0
-Before mult: 13.0x^7-25.0x^3+25.0x^2-32.0x^0
-After mult: 39.0x^9-75.0x^5+75.0x^4-96.0x^2
-Before mult: 2.0x^5-3.0x^1
-After mult -16.0x^9+28.0x^5-6.0x^1
-```
-The equals function return true if this polynom subtract other polynom less then Monon.EPSILON. Equals can compare polynom with monom, by this way: 1. create new polynom from the monom, then return equals of the polynoms.
-Polynom class also implement count_function interface. this interface contains two functions: area and root.
-Both of them get range(x0,x1), and area return the positive area, by using Riman's sum. for example, for this code:
-```java
-p4 = new Polynom(new String("3x^2+4-2x^3"));
-System.out.println("The area between [-10,7] is: "+p4.area(-2,5.4,0.001));
-``` 
-that represent this area
-<a href="https://ibb.co/XtYk0cf"><img src="https://i.ibb.co/2dZYVG0/Untitled.png" alt="Untitled" border="0"></a>
-and the sum is 32
-The second function is root, return the root (f(x) =0) between the Xrange. The algorithm is Intermediate value theorem.The func throw ArithmeticException if there is no root in this range.
-```java
-Polynom p4 = new Polynom("3x^2+220x+2");
-System.out.println("The root between [-90,-20] is: " +p4.root(-90,-20,Monom.EPSILON));
-```
-The result is -73.32424129723222
+Polynom class implements Polynom_able interface.  
+Object variables:  
+**LinkedList<Monom> monoms**: Polynom represents a Linked List of Monom's.  
+Constructors and methods implemented:
+**public Polynom()**: Initialize an empty Polynom.  
+**public Polynom(String s)**: Initialize a Polynom from a String such as: "x^2", "-2x^2+44".  
+**public double f(double x)**: Computes the y value in x given.  
+**public void add(Monom m1)**: Add m1 to this Polynom, only if its power is equal to this Monom's power, the result saved on this Polynom, then its add it to the Polynom and sort it by the bigger power.  
+**public void subtract(Monom m1)**: Substract m1 from this Polynom, only if its power is equal to this Monom's power, the result saved on this Polynom, then its add it to the Polynom and sort it by the bigger power.  
+**public void multiply(Monom m1)**: Multiply m1 with this Polynom, the result will save on this Polynom.  
+**public void multiply(Polynom_able p1)**: Multiply p1 with this Polynom, the result will save on this Polynom.  
+**public boolean equals(Object obj)**: Returns true if and only if obj is logically equal to this Polynom.  
+Equals between this Polynom and Monom is also valid.  
+**public boolean isZero()**: Returns true if and only if this Polynom is logically equal to 0.  
+**public double root(double x0, double x1, double eps)**: Returns x which its value is 0 (f(x)=0), between x0 and x1 with approximately of eps.  
+**public Polynom_able copy()**: Returns deep copy of this Polynom.  
+**public Polynom_able derivative()**: Returns new Polynom_able contains this Polynom derivative.  
+**public double area(double x0, double x1, double eps)**: Computes Reimann's Integral between x0 and x1 with eps steps.  
+**public Iterator<Monom> iteretor()**: Returns Monom iterator.  
+**public String toString()**: Prints the Polynom as "a1x^b1+a2x^b2..anx^bn".  
+**public function initFromString(String s)**: Returns function type object from a given string.  
+**private Polynom createPolynomFromList(LinkedList<Monom>lst):** return Polynom that contains 'lst' monons.  
+**private LinkedList<String> splitBy2chars(String s)** get string like "3x^2+6-78x.." and return linkedlist of monoms by spliting with '+' or '-'
+**private LinkedList<String> getMonoms(String s)**
 
 ComplexFunction
 ***
-The lest type of function(this class also implements function interface). Complex function represent 2 functions(monom,polynom or complex funcftion) with operation. The operations are: plus, mult, div, comp,none,min,max.
-Operation enum contains this values. 
-**Operation**
-Plus: plus(f1,f2) = f1+f2
-Times: mult(f1,f2) = f1*f2
-Divide: div(f1,f2) = f1/f2
-Comp: f1(f2)
-Min: Min(f1,f2)
-Max: Max(f1,f2)
-None: f1
-Eror: illegal parameters from constructor.
-The implementation of this class is recursive method. First create complex function object, you can use 2 constructors:
-```java
-ComplexFunction d1 = new ComplexFunction("plus",new Monom("2x"),new Monom("4x")); //plus(2x,4x)
-``` 
-```java
-ComplexFunction d1 = new ComplexFunction(Operation.Plus,new Monom("2x"),new Monom("4x")); //plus(2x,4x)
-``` 
-```java
-ComplexFunction d1 = new ComplexFunction(new Monom("2x")); //none(2x)
-``` 
-Complex function can be more complex, like in this example: 
-```java
-plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0)
-plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)
-div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)
--1.0x^4+2.4x^2+3.1x^0
-max(max(max(max(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)),div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)),-1.0x^4+2.4x^2+3.1x^0),0.1x^5-1.2999999999999998x^1+5.0x^0)
-min(min(min(min(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)),div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)),-1.0x^4+2.4x^2+3.1x^0),0.1x^5-1.2999999999999998x^1+5.0x^0)
-```
-**You can use initFromString to create complex function from string, use this operations: plus, mult, div, min, max,comp, none.**
-The class complex function contains the methods: plus,mult,div... the algorithm is recursive:
-if f2 is null, make f2 to be the parameter of the function.
-else make f1 to be the clone of this complex function, and f2 to the parameter. 
-Both of cases, the operation changed to the value of the function.
-The function left() and right() return the left and the right function of the complex function.
-f(X)- return the value of the complex function while x is the parameter of the function f. To do this, I calculate the left side in the right side recursively by calling f(left).f(x) and f(right).f(x), and then apply the operation between two numbers. The function comp is unusual , first I calculate the right side in x, and then calculate the left side by using f(rightSideSum).
-For example this code create:
-```java
-ComplexFunction c1 = new ComplexFunction("plus",new Monom("2x"),new Monom("4x")); // plus(2x,4x)
-c1.plus(new ComplexFunction("mult",new Polynom("x"),new Monom("x"))); //plus(plus(2x,4x),mult(x,x))
-c1.plus(new Monom("4x")); //plus(plus(plus(2x,4x),mult(x,x)),4x)
-c1.mul(new Monom("2"));//mult(plus(plus(plus(2x,4x),mult(x,x)),4x),2)
-ComplexFunction d1 = new ComplexFunction("plus",new Monom("2x"),new Monom("4x")); //plus(2x,4x)
-d1.plus(new Monom("2x")); //plus(plus(2x,4x),2x)
-c1.mul(d1);//mult(mult(plus(plus(plus(2x,4x),mult(x,x)),4x),2),plus(plus(2x,4x),2x))
-c1.div(new Monom("2x")); //div(mult(mult(plus(plus(plus(2x,4x),mult(x,x)),4x),2),plus(plus(2x,4x),2x)),2x)
-double x1 =c1.f(2);
-System.out.println(x1);
-```
-The result is 192
-Equals function: the complex function's equals is return true if for all x, |c1.f(x) - c2.f(x)|<=EPSILON. This is not solvable problem, because if i need to compare polynom and complex function, there is no solution to check for all x, so my solution is partial solution, i use for loop in the interval [-10000,10000], i+=0.30 and check if|c1.f(x) - c2.f(x)|<=EPSILON.
+ComplexFunction class implements complex_function interface.
+Object variables:  
 
-Function GUI
-***
-Implements from collection, contains a collection of linkedList<function>, this class capable to draw functions, save the collection to txt file, read functions from txt file, read Gui parameters from JSON file and write to JSON file.
-For drawing this class use XChart lib, you can read about this liberty here: https://knowm.org/open-source/xchart/
-The class contains two constructors:
+function f1: Represents the left function of this Complex Function (f1).
+function f2: Represents the right function of this Complex Function (f2).
+Operation op: Represents the operation between f1 and f2. (can be Plus/Times/Divide/Max/Min/Comp/None/Error).
+Constructors and methods implemented:
+public ComplexFunction(): Default constructor, Initialize f1 as empty Polynom, f2 null, and op is None.
+public ComplexFunction(function f1): Initialize only f1 and op is None.
+public ComplexFunction(Operation op, function f1,function f2): Initialize this Complex Function with given parameters.
+public ComplexFunction(String op_str, function f1, function f2): Initialize the functions and op is initialized by string. (Such as "mul","plus","div","max","min","comp").
+public double f(double x): Computes the y value in x given.
+public function initFromString(String s): Returns function type object from a given string. (Explanation on how it works written in notes in the code itsself).
+public function copy(): Return function with a deep copy of this Complex Function.
+public void plus(function f1): Add to this ComplexFunction the f1 ComplexFunction.
+public void mul(function f1): Multiply this ComplexFunction with f1 ComplexFunction.
+public void div(function f1): Divide this ComplexFunction with f1 ComplexFunction.
+public void max(function f1): Compute the Maximum between this ComplexFunction and f1 ComplexFunction.
+public void min(function f1): Compute the Minimum between this ComplexFunction and f1 ComplexFunction.
+public void comp(function f1): Wraps the f1 ComplexFunction with this ComplexFunction: this.f(f1(x)).
+public boolean equals(Object obj): Returns true if and only if this ComplexFunction is logically equals to obj and obj is instance of ComplexFunction. (Cannot compare between ComplexFunction and Polynom/Monom).
+public String toString(): Print the function as: "op(f1,f2)".
+Static functions, Getters and Setters:
+public function left(): Returns the left function. (f1).
+public function right(): Returns the right function. (f2).
+public Operation getOp(): Returns the operation.
+Functions_GUI
+Functions_GUI class implements functions interface.
 
-```java
-public Functions_GUI(int width,int hight,int resolution,Range x,Range y)
-```
-width is the width of the window, hight is the height of the window, resolution of the functions, [x0,x1] , [y0,y1]
-Or you can use default constructor:
-```java
-public Functions_GUI() 
-```
- Defined: width = 1000, height = 600, resolution = 400, [-10,10],[-15,15]
-The function initFromFile- read from text file (the path is a parameter) the functions, add to the collection by using function.initFromString().
-The function saveToFile- create text file (the path is a parameter), and store the functions. 
-The function drawFunctions(gui params...), actually drawing the function by using XChart. first of all create an array that contains the x values in the range [x0,x1] (the jump between Xi to Xi+1 dependence on the resolution), then for each function I created an array that store the y value (f(x)) , and then i added these arrays to XYChart, and displayed to the screen the function. For example this functions in the range [-5,15],[15,15] 
-```java
-plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0)
-plus(div(1.0x^1+1.0x^0,mult(mult(1.0x^1+3.0x^0,1.0x^1-2.0x^0),1.0x^1-4.0x^0)),2.0x^0)
-div(plus(-1.0x^4+2.4x^2+3.1x^0,0.1x^5-1.2999999999999998x^1+5.0x^0),-1.0x^4+2.4x^2+3.1x^0)
--1.0x^4+2.4x^2+3.1x^0
-```
-<a href="https://ibb.co/kK6wNDt"><img src="https://i.ibb.co/7vNZspq/Untitled.png" alt="Untitled" border="0"></a> 
+Object and static variables:
 
-The function drawFunctions(String path) draw the collection by the the JSON file, the form of the JSON is:
-```json
-{
-	"Width":1000,
-	"Height":600,
-	"Resolution":400,
-	"Range_X":[-15,15],
-	"Range_Y":[-5,15]
-}
-```
-To read from json and writing a json file, i use gson of google.
+LinkedList<function> functions: Represents a Linked List of functions to be draw.
+File f.
+FileReader in.
+FileWriter fw.
+BufferedReader b.
+Color[] Colors: Contains a list of colors.
+Constructors and methods implemented:
+public Functions_GUI(): Initialize an object with empty Linked List of functions.
+public Functions_GUI(Collection<? extends function> c): Initialize an object with functions given from a collection.
+Collection interface methods.
+public void initFromFile(String file): Initialize function to this object from a given file. (Throws IOExepction)
+public void saveToFile(String file): Save the object's functions on a file. (Create new file named "file" if isnt exist. Throws IOExpection).
+public void drawFunctions(int width, int height, Range rx, Range ry, int resolution): Draw the object's function on a graphic window by given parameters.
+public void drawFunctions(String json_file): Draw the object's function on a graphic window by given parameters on json file.
